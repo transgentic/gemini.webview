@@ -1,6 +1,6 @@
 {
   "iconName": "Sparkles",
-  "version": "1.1.17",
+  "version": "1.1.20",
   "id": "gemini",
   "title": "Google Gemini",
   "domainMatch": "gemini.google.com",
@@ -885,20 +885,41 @@
         "generation": {
           "activationSteps": [
             {
-              "action": "click",
+              "action": "waitAbsent",
               "target": {
-                "selectors": "button[jslog^=\"300142;\"]"
+                "selectors": "body:not(:has(button[jslog^=\"300142;\"]))"
+              }
+            },
+            {
+              "action": "clickIfPresent",
+              "target": {
+                "selectors": "button[jslog^=\"300142;\"]:not([aria-expanded=\"true\"])"
+              }
+            },
+            {
+              "action": "waitAbsent",
+              "target": {
+                "selectors": "body:not(:has([role=\"menuitemcheckbox\"]:is([jslog^=\"297655;\"], [aria-label=\"Create music\" i]), [role=\"menuitem\"][jslog^=\"308513;\"]))"
+              }
+            },
+            {
+              "action": "clickIfPresent",
+              "target": {
+                "selectors": "[role=\"menu\"]:not(:has([role=\"menuitemcheckbox\"]:is([jslog^=\"297655;\"], [aria-label=\"Create music\" i]))) [role=\"menuitem\"][jslog^=\"308513;\"]"
               }
             },
             {
               "action": "click",
               "target": {
-                "selectors": "[role=\"menuitemcheckbox\"][jslog^=\"297655;\"]"
+                "selectors": "[role=\"menuitemcheckbox\"]:is([jslog^=\"297655;\"], [aria-label=\"Create music\" i]):not([aria-checked=\"true\"])"
               }
             }
           ],
           "activeWhen": {
-            "selectors": "input-companion-chip button[jslog^=\"337419;\"]"
+            "selectors": [
+              "button[aria-label=\"Deselect Music\" i]",
+              "input-companion-chip button[jslog^=\"337419;\"]"
+            ]
           },
           "settings": [
             {
