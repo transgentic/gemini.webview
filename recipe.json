@@ -1,6 +1,6 @@
 {
   "iconName": "Sparkles",
-  "version": "1.1.20",
+  "version": "1.1.21",
   "id": "gemini",
   "title": "Google Gemini",
   "domainMatch": "gemini.google.com",
@@ -69,6 +69,31 @@
     "modelDropdownTrigger": "button[aria-label^=\"Open mode picker\" i]"
   },
   "modelSelection": {
+    "interactions": {
+      "ready": "choices",
+      "closeTimeoutMs": 600,
+      "hoverDelayMs": 250,
+      "reopenAttempts": 1,
+      "effortOrder": "afterModel",
+      "models": [
+        {
+          "action": "waitFor",
+          "selector": "[role=\"menuitemradio\"][data-mode-id]"
+        }
+      ],
+      "effort": [
+        {
+          "action": "hover",
+          "selector": "[role=\"menuitem\"], button[aria-haspopup=\"menu\"]",
+          "labelPrefix": "Thinking level"
+        },
+        {
+          "action": "waitFor",
+          "scope": "submenu",
+          "selector": "[role=\"menuitemradio\"], [role=\"menuitem\"], [role=\"option\"]"
+        }
+      ]
+    },
     "effort": {
       "labels": {
         "low": "Low",
